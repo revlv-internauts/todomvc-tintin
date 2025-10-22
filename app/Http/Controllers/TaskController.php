@@ -13,9 +13,11 @@ class TaskController extends Controller
             'tasks'=> Task::all(),
         ]);
     }
-    public function show(Task $task)
+    public function showList() // e.g., /show route
     {
-       
+        return Inertia::render('show', [
+            'tasks' => Task::all(),
+        ]);
     }
     public function store(Request $request)
     {

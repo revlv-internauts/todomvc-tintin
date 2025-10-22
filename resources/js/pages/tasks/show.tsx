@@ -1,5 +1,3 @@
-import React from 'react'
-
 type Task = {
   id: number
   task: string
@@ -15,32 +13,36 @@ export default function Show({ tasks }: ShowProps) {
   const pending = tasks.length - completed
 
   return (
-    <div className="max-w-md mx-auto text-white p-4">
-      <h1 className="text-xl font-bold mb-2">Your Tasks</h1>
-      <p className="mb-4 text-sm text-gray-400">Fetched from Database</p>
+    <div className="max-w-md mx-auto text-white p-6">
+      <h1 className="text-2xl font-bold mb-4">Task List</h1>
 
-      <ul>
-        {tasks.map(task => (
-          <li key={task.id} className="flex items-center justify-between mb-2">
-            <div className="flex items-center">
+      {tasks.length === 0 ? (
+        <p className="text-gray-400">No tasks yet. Add one!</p>
+      ) : (
+        <ul className="space-y-2">
+          {tasks.map(task => (
+            <li
+              key={task.id}
+              className="flex items-center gap-2 p-3 border rounded"
+            >
               <input
                 type="checkbox"
                 checked={!!task.completed_at}
                 readOnly
-                className="mr-2"
+                className="w-5 h-5"
               />
-              <span className={task.completed_at ? 'line-through text-gray-500' : ''}>
+              <span className={`flex-1 ${task.completed_at ? 'line-through text-gray-400' : ''}`}>
                 {task.task}
               </span>
-            </div>
-          </li>
-        ))}
-      </ul>
+            </li>
+          ))}
+        </ul>
+      )}
 
-      <div className="mt-4 text-sm text-gray-400 flex justify-between border-t pt-2">
-        <span>Completed {completed}</span>
-        <span>Pending {pending}</span>
-        <span>Total {tasks.length}</span>
+      <div className="mt-6 text-sm text-gray-300 border-t pt-4">
+        <p>✅ Completed: {completed}</p>
+        <p>⏳ Pending: {pending}</p>
+        <p>📋 Total: {tasks.length}</p>
       </div>
     </div>
   )

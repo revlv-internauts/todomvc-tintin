@@ -1,35 +1,29 @@
-import { useState } from 'react'
-import { router } from '@inertiajs/react'
+import { Form, useForm } from '@inertiajs/react'
+import { AlignCenter } from 'lucide-react'
 
 export default function Index() {
-  const [taskInput, setTaskInput] = useState('')
-
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') {
-      const trimmed = taskInput.trim()
-      if (!trimmed) return
-
-      // Optional: store task in localStorage/sessionStorage if needed
-      localStorage.setItem('new_task', trimmed)
-
-      // Redirect to /show
-      router.visit('/show')
-    }
-  }
+  const { data, setData, reset } = useForm({ task: '' })
 
   return (
-    <div className="max-w-md mx-auto text-white p-4">
-      <h1 className="text-xl font-bold mb-2">Welcome</h1>
-      <p className="mb-4 text-sm text-gray-400">Enter a task and press Enter to continue</p>
-
-      <input
-        type="text"
-        placeholder="Enter a task..."
-        className="w-full p-2 mb-4 border rounded text-black"
-        value={taskInput}
-        onChange={(e) => setTaskInput(e.target.value)}
-        onKeyDown={handleKeyDown}
-      />
+    <div className="max-w-md mx-auto p-6">
+      <h1>TODO MVC</h1>
+      <Form
+        method="post"
+        action="/tasks"
+        onSuccess={() => {
+          reset()
+          location.href = 'tasks/show' // Redirect to /show after saving
+        }}
+      >
+        <input
+          type="text"
+          name="task"
+          value={data.task}
+          onChange={(e) => setData('task', e.target.value)}
+          placeholder="Enter a task"
+          className="w-full p-3 mt-5 border rounded text-black"
+        />
+      </Form>
     </div>
   )
 }

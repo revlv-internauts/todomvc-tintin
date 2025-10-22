@@ -9,17 +9,27 @@ class TaskController extends Controller
 {
     public function index()
     {
-        return Inertia::render('welcome', [
+        return Inertia::render('tasks/index', [
+            'tasks'=> Task::all(),
         ]);
     }
-
+    public function show(Task $task)
+    {
+       
+    }
     public function store(Request $request)
     {
-        $request->validate(['title' => 'required']);
-        return Task::create([
-            'title' => $request->title,
-            'completed' => false,
-        ]);
+         $request->validate([
+        'task' => 'required|string|max:255',
+    ]);
+
+    $task = Task::create([
+        'task' => $request->task,
+        'completed_at' => null,
+    ]);
+
+    return response()->json($task, 201);
+        
     }
 
     public function update(Request $request, Task $task)

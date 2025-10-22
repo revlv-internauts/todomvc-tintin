@@ -13,7 +13,8 @@ Route::get('/', function () {
 })->name('home');
 
 Route::resource('tasks', TaskController::class);
-
+Route::get('/tasks', [TaskController::class, 'index']);
+Route::post('/tasks', [TaskController::class, 'store']);
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', function () {
         return Inertia::render('dashboard');
